@@ -230,7 +230,7 @@ Standard `.tid` format (field header, blank line, body). Fields of content tiddl
   `folder:"event"` for another folder - never `<img src="images/...">`.
 - **Relation fields** (list fields referencing titles) - carry the relation network for the graph:
   `location`, `member`, `former`, `leader`, `officer`, `patron`, `mentor`, `under`, `parent`,
-  `ancestor`, `spouse`, `sibling`, `family`, `alliance`, `bond`, `enmity` (person/organisation/deity),
+  `ancestor`, `spouse`, `sibling`, `family`, `alliance`, `bond`, `conflict`, `enmity` (person/organisation/deity),
   `creature`, `folk`, `classes`, `feats` and `languages` (person/player/creature; `languages`
   and `patron` also a folk), `owner`/`creator`/`former`/`component`/`location`/`base`
   (items), `spells` (items, persons, player characters, creatures, classes) and `classes` (spells:
@@ -295,16 +295,26 @@ Standard `.tid` format (field header, blank line, body). Fields of content tiddl
     nothing stays linked, the price never comes along.
   - **`spells`**: the spells an item holds or casts, a person or creature knows - each a tiddler
     tagged `Spell`.
+  - **Attitude** (`bond`, `enmity`, `alliance`, `conflict`) is a scale, one stage per pair.
+    Passive - an attitude, declared or felt, without deeds following again and again: `bond`
+    (friendship, also protection and belonging without service; a companion - a familiar, an
+    animal at someone's side - is a `bond`, even though it helps all the time) and `enmity`
+    (hatred, a grudge, a rivalry; pirates who attack the ships of a crown now and then, without
+    hunting it). Active - support or attacks aimed at the other side, again and again:
+    `alliance` (a pact, mutual help, standing by each other when needed - officially is enough)
+    and `conflict` (a war, a feud, a hunt, a bounty set). An alliance exists only between sides
+    with goals of their own. The active type includes the passive one: enter only one of the two.
+    Who is dead or ended no longer acts: an alliance or a conflict with a dead person or an ended
+    organisation becomes `bond` or `enmity` (a hint says so).
   - **Tags express no places**: no parent tags on locations, no place tags on events, persons or
     organisations - the fields and spots carry this. Symmetric fields (`spouse`/`sibling`/`family`/
-  `alliance`/`bond`/`enmity`) are set on **both** end points - deleting one tiddler must not lose
+  `alliance`/`bond`/`conflict`/`enmity`) are set on **both** end points - deleting one tiddler must not lose
   the relation for the other - and draw a line with arrows on both sides. Saving in the editor
   in the browser writes, takes out and renames the other end by itself (switch under
   ControlPanel -> Settings -> TiddlyRPG -> Editor); a file written by hand needs both ends set
   by hand. `officer` is
   the intermediate rank between `member` and `leader` (e.g. council leadership), `mentor` the
-  individual teacher/student edge. `bond` covers friendship as well as protection and belonging
-  without service. `former` means something different depending on the tiddler type (like
+  individual teacher/student edge. `former` means something different depending on the tiddler type (like
   `location`, which is used across types): on person/organisation/deity a former member of an
   organisation, on items a former owner (person/organisation). `component` is directed and points
   from a craftable item (potion/tincture/artifact) to its ingredient items (no quantity - the mere

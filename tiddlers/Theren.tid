@@ -1,5 +1,5 @@
-alliance: Eoria
-bond: Al Atiesh
+alliance: Eoria Al
+bond: Atiesh
 caption: Theren Nailo
 classes: Warlock [[The Great Old One]] [[Pact of the Tome]]
 color: #005500
@@ -10,7 +10,7 @@ former: [[Arkhen's Invocatorium]]
 height: 158 cm
 image: Theren.jpg
 mentor: [[Cain der Vergessliche]] [[Liliana Vess]] [[Nicol Bolas]] [[Aria Velka]]
-modified: 20261025121552588
+modified: 20261213164032732
 player: Tom
 tags: [[Arkhen's Invocatorium]] Player [[Archiv der Nacht]]
 title: Theren
